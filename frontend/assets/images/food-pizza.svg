@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c2d12"/>
+      <stop offset="100%" stop-color="#e11d48"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="260" rx="18" fill="url(#bg)"/>
+  <circle cx="200" cy="122" r="110" fill="url(#glow)"/>
+  <circle cx="340" cy="40" r="36" fill="#ffffff" fill-opacity="0.06"/>
+  <circle cx="52" cy="220" r="48" fill="#ffffff" fill-opacity="0.05"/>
+  
+    <polygon points="200,56 126,184 274,184" fill="#fde047"/>
+    <path d="M122 182 Q200 198 278 182" stroke="#d97706" stroke-width="14" stroke-linecap="round" fill="none"/>
+    <circle cx="198" cy="118" r="12" fill="#dc2626"/>
+    <circle cx="176" cy="154" r="12" fill="#dc2626"/>
+    <circle cx="222" cy="152" r="11" fill="#dc2626"/>
+    <circle cx="204" cy="142" r="6" fill="#16a34a"/>
+  
+  <rect x="16" y="214" width="165" height="30" rx="15" fill="#000000" fill-opacity="0.38"/>
+  <text x="28" y="234" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Stone-Baked Pizza</text>
+</svg>

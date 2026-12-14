@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="260" rx="18" fill="url(#bg)"/>
+  <circle cx="200" cy="122" r="110" fill="url(#glow)"/>
+  <circle cx="340" cy="40" r="36" fill="#ffffff" fill-opacity="0.06"/>
+  <circle cx="52" cy="220" r="48" fill="#ffffff" fill-opacity="0.05"/>
+  
+    <rect x="130" y="96" width="56" height="56" rx="16" fill="#1e293b"/>
+    <circle cx="158" cy="124" r="18" fill="#ffffff"/>
+    <circle cx="158" cy="124" r="9" fill="#fb7185"/>
+    <rect x="210" y="96" width="56" height="56" rx="16" fill="#1e293b"/>
+    <circle cx="238" cy="124" r="18" fill="#ffffff"/>
+    <circle cx="238" cy="124" r="9" fill="#f97316"/>
+  
+  <rect x="16" y="214" width="165" height="30" rx="15" fill="#000000" fill-opacity="0.38"/>
+  <text x="28" y="234" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Hand-Rolled Sushi</text>
+</svg>

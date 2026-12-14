@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delivery Partner Dashboard — FoodExpress</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/delivery.css" />
+</head>
+<body>
+  <header class="navbar del-navbar">
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-icon">🛵</div>
+        <span>Food<em>Express</em> <small style="font-size:0.75rem; color:#34d399; font-weight:700;">PARTNER</small></span>
+      </div>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-outline btn-sm" style="background:#1e293b; color:#fff; border-color:#334155;">🍽️ Customer App</a>
+        <button class="btn btn-primary btn-sm hidden" id="delLogoutBtn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Partner Auth View -->
+    <section id="delAuthView" class="del-login-wrap">
+      <div class="del-card">
+        <h2 style="font-weight:800; margin-bottom:0.35rem;">🛵 Delivery Partner Portal</h2>
+        <p style="color:#94a3b8; font-size:0.88rem; margin-bottom:1rem;">
+          Sign in or register to view user placed orders, accept the nearest order, broadcast live GPS location, and track your ratings.
+        </p>
+
+        <div style="display:flex; gap:0.5rem; margin-bottom:1rem;">
+          <button type="button" class="chip active" id="delTabLoginBtn" style="flex:1;">Partner Login</button>
+          <button type="button" class="chip" id="delTabRegisterBtn" style="flex:1;">Register Partner</button>
+        </div>
+
+        <form id="delLoginForm">
+          <div class="form-group hidden" id="delRegNameGroup">
+            <label>Full Name</label>
+            <input type="text" id="delName" placeholder="e.g. Vikram Singh" />
+          </div>
+          <div class="form-group hidden" id="delRegPhoneGroup">
+            <label>Phone Number</label>
+            <input type="text" id="delPhone" placeholder="+91 98765 12345" />
+          </div>
+          <div class="form-group hidden" id="delRegVehicleGroup">
+            <label>Vehicle Number</label>
+            <input type="text" id="delVehicle" placeholder="KA-01-EV-2026" />
+          </div>
+          <div class="form-group">
+            <label>Partner Email</label>
+            <input type="email" id="delEmail" required placeholder="rohan.delivery@example.com" />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="delPassword" required placeholder="••••••••" />
+          </div>
+          <p id="delAuthError" class="hidden" style="color:#f87171; font-size:0.84rem; margin-bottom:0.75rem;"></p>
+          <button type="submit" class="btn btn-primary" style="width:100%;" id="delSubmitBtn">Sign In as Delivery Partner</button>
+        </form>
+
+        <div style="margin-top:1.15rem; padding-top:1rem; border-top:1px dashed #334155;">
+          <p style="font-size:0.8rem; color:#94a3b8; margin-bottom:0.6rem;">One-Click Demo Partner Logins:</p>
+          <div style="display:grid; gap:0.5rem;">
+            <button type="button" class="btn btn-outline btn-sm" style="background:#1e293b; color:#6ee7b7; border-color:#10b981;" id="demoRohanBtn">
+              ⚡ Login as Rohan Verma (Indiranagar • ★ 4.9)
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" style="background:#1e293b; color:#93c5fd; border-color:#3b82f6;" id="demoArjunBtn">
+              ⚡ Login as Arjun Nair (Koramangala • ★ 4.7)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partner Dashboard View -->
+    <section id="delDashboardView" class="hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.25rem;">
+        <div>
+          <h1 style="font-size:1.65rem; font-weight:800;" id="delPartnerGreeting">Welcome, Partner</h1>
+          <p style="color:#94a3b8; font-size:0.88rem;" id="delPartnerMeta"></p>
+        </div>
+        <div style="display:flex; gap:0.65rem; align-items:center;">
+          <button class="btn btn-sm" id="toggleOnlineBtn"></button>
+          <button class="btn btn-outline btn-sm" style="background:#1e293b; color:#fff; border-color:#334155;" id="refreshDelBtn">↻ Refresh</button>
+        </div>
+      </div>
+
+      <div class="del-stats-grid" id="delStatsGrid"></div>
+
+      <div class="del-layout">
+        <!-- Left Column: Active Order & Live GPS Broadcaster OR Nearest Orders Queue -->
+        <div>
+          <div id="activeDeliverySection"></div>
+
+          <div class="del-card" id="availableOrdersSection">
+            <div class="nearest-banner">
+              <div>
+                <h3 style="font-weight:800; color:#fff;">📍 Smart Nearest-Order Dispatch</h3>
+                <p style="font-size:0.83rem; color:#d1fae5;">Orders are sorted live by GPS distance from your current location.</p>
+              </div>
+              <button class="btn btn-dark" id="acceptNearestBtn">⚡ Accept Nearest Order</button>
+            </div>
+
+            <h3 style="font-weight:800; margin-bottom:0.9rem;">Available Orders Nearby</h3>
+            <div id="availableOrdersList"></div>
+          </div>
+        </div>
+
+        <!-- Right Column: Completed Deliveries & Customer Ratings -->
+        <div class="del-card">
+          <h3 style="font-weight:800; margin-bottom:0.3rem;">⭐ Recent Deliveries & Ratings</h3>
+          <p style="font-size:0.82rem; color:#94a3b8; margin-bottom:1rem;">Live location tracking automatically stops once you mark an order Delivered.</p>
+          <div id="completedOrdersList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast hidden" id="toastEl"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/delivery.js"></script>
+</body>
+</html>

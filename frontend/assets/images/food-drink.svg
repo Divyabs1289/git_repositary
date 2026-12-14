@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4a044e"/>
+      <stop offset="100%" stop-color="#c026d3"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#fbcfe8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#fbcfe8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="260" rx="18" fill="url(#bg)"/>
+  <circle cx="200" cy="122" r="110" fill="url(#glow)"/>
+  <circle cx="340" cy="40" r="36" fill="#ffffff" fill-opacity="0.06"/>
+  <circle cx="52" cy="220" r="48" fill="#ffffff" fill-opacity="0.05"/>
+  
+    <path d="M168 84 L232 84 L220 182 L180 182 Z" fill="#fdf4ff"/>
+    <path d="M172 104 L228 104 L218 178 L182 178 Z" fill="#f59e0b"/>
+    <line x1="205" y1="54" x2="195" y2="120" stroke="#f43f5e" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="195" cy="96" r="10" fill="#ffffff" fill-opacity="0.7"/>
+  
+  <rect x="16" y="214" width="165" height="30" rx="15" fill="#000000" fill-opacity="0.38"/>
+  <text x="28" y="234" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Chilled Beverage</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c2d12"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="260" rx="18" fill="url(#bg)"/>
+  <circle cx="200" cy="122" r="110" fill="url(#glow)"/>
+  <circle cx="340" cy="40" r="36" fill="#ffffff" fill-opacity="0.06"/>
+  <circle cx="52" cy="220" r="48" fill="#ffffff" fill-opacity="0.05"/>
+  
+    <ellipse cx="200" cy="145" rx="90" ry="38" fill="#fed7aa"/>
+    <ellipse cx="200" cy="138" rx="76" ry="30" fill="#dc2626"/>
+    <circle cx="178" cy="132" r="11" fill="#fbbf24"/>
+    <circle cx="212" cy="126" r="13" fill="#f97316"/>
+    <circle cx="228" cy="140" r="9" fill="#fef08a"/>
+    <path d="M165 88 Q175 68 165 52 M200 84 Q212 62 200 44 M235 88 Q245 68 235 52" stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.65"/>
+  
+  <rect x="16" y="214" width="165" height="30" rx="15" fill="#000000" fill-opacity="0.38"/>
+  <text x="28" y="234" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Spice Garden Royal</text>
+</svg>

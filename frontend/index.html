@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodExpress — Smart Food Ordering & Live Price Comparison</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand" id="brandHomeBtn">
+        <div class="brand-icon">🍽️</div>
+        <span>Food<em>Express</em></span>
+      </div>
+
+      <div class="nav-search">
+        <span class="nav-search-icon">🔍</span>
+        <input type="text" id="globalSearchInput" placeholder="Search hotels, biryani, pizza, sushi..." />
+      </div>
+
+      <nav class="nav-actions">
+        <button class="btn btn-outline btn-sm" id="navHotelsBtn">Hotels</button>
+        <button class="btn btn-outline btn-sm" id="navOrdersBtn">My Orders & Track</button>
+        <a href="delivery.html" target="_blank" class="btn btn-soft btn-sm btn-delivery-link">🛵 Delivery Boy Portal</a>
+        <button class="btn btn-primary btn-sm" id="openCartBtn">
+          🛒 Cart <span class="cart-badge" id="navCartCount">0</span>
+        </button>
+        <button class="btn btn-dark btn-sm" id="navAuthBtn">Login</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Mobile Search -->
+    <div class="form-group hidden" id="mobileSearchWrap" style="margin-bottom: 1rem;">
+      <input type="text" id="mobileSearchInput" placeholder="🔍 Search hotels or cuisines..." />
+    </div>
+
+    <!-- HOME VIEW: Hero + Hotels -->
+    <section id="homeView">
+      <div class="hero">
+        <div>
+          <div class="hero-pill">⚡ Live Zomato & Swiggy Price Comparison Included</div>
+          <h1>Order Smarter. <span>Save Up to 20%</span> on Every Craving.</h1>
+          <p>
+            Explore curated hotels, compare dish prices live against Zomato, Swiggy & EatSure, schedule your delivery window, and track your delivery partner in real time.
+          </p>
+          <div class="hero-cta-row">
+            <button class="btn btn-primary" onclick="document.getElementById('hotelsSection').scrollIntoView({behavior:'smooth'})">
+              Explore Hotels ↓
+            </button>
+            <a href="delivery.html" target="_blank" class="btn btn-outline" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.28);">
+              🛵 Open Delivery Partner Dashboard
+            </a>
+            <span class="promo-tag">Use code: FEAST50 (₹50 OFF)</span>
+          </div>
+        </div>
+
+        <div class="hero-compare-card">
+          <h3>📊 Live Dish Price Check (Example)</h3>
+          <div class="compare-mini-row winner">
+            <span>🍽️ FoodExpress (Direct)</span>
+            <span>₹299 (Lowest!)</span>
+          </div>
+          <div class="compare-mini-row">
+            <span>🔴 Zomato</span>
+            <span><s>₹359</s> (+₹60)</span>
+          </div>
+          <div class="compare-mini-row">
+            <span>🟠 Swiggy</span>
+            <span><s>₹349</s> (+₹50)</span>
+          </div>
+          <div class="compare-mini-row">
+            <span>🟡 EatSure</span>
+            <span><s>₹335</s> (+₹36)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Bar & Hotels Grid -->
+      <div id="hotelsSection" class="filter-bar">
+        <div>
+          <h2 class="section-title">Popular Hotels & Restaurants</h2>
+          <p class="section-subtitle">Select any hotel to explore its unique menu & live price comparison</p>
+        </div>
+        <div class="chips" id="cuisineChips">
+          <button class="chip active" data-cuisine="all">All</button>
+          <button class="chip" data-cuisine="North Indian">North Indian</button>
+          <button class="chip" data-cuisine="Burgers">Burgers</button>
+          <button class="chip" data-cuisine="Pizza">Pizza</button>
+          <button class="chip" data-cuisine="Biryani">Biryani</button>
+          <button class="chip" data-cuisine="Sushi">Sushi</button>
+          <button class="chip" data-cuisine="Healthy">Healthy</button>
+        </div>
+      </div>
+
+      <div class="hotels-grid" id="hotelsGrid"></div>
+    </section>
+
+    <!-- HOTEL MENU VIEW -->
+    <section id="menuView" class="hidden">
+      <div style="margin-bottom: 1rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.75rem;">
+        <button class="btn btn-outline btn-sm" id="backToHotelsBtn">← Back to All Hotels</button>
+        <div class="chips">
+          <button class="chip active" id="filterAllMenu">All Items</button>
+          <button class="chip" id="filterVegMenu">🟢 Pure Veg</button>
+        </div>
+      </div>
+
+      <div class="menu-header" id="menuHotelHeader"></div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <!-- MY ORDERS & LIVE TRACKING VIEW -->
+    <section id="ordersView" class="hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.25rem;">
+        <div>
+          <h2 class="section-title">My Orders & Live Delivery Tracking</h2>
+          <p class="section-subtitle">Real-time delivery boy GPS disappears automatically once your order is delivered.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" id="ordersBackHomeBtn">← Order More Food</button>
+      </div>
+      <div class="orders-list" id="ordersList"></div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Cart Bar -->
+  <div class="mobile-cart-bar hidden" id="mobileCartBar">
+    <span id="mobileCartText">0 items • ₹0</span>
+    <span>View Cart & Checkout →</span>
+  </div>
+
+  <!-- CART & CHECKOUT SLIDE-OVER DRAWER -->
+  <div class="drawer-backdrop hidden" id="cartDrawerBackdrop">
+    <div class="cart-drawer">
+      <div class="drawer-header">
+        <div>
+          <h3 style="font-weight:800;">Your Cart & Checkout</h3>
+          <p style="font-size:0.8rem;color:var(--text-muted);" id="cartHotelName">Empty Cart</p>
+        </div>
+        <button class="btn btn-outline btn-sm" id="closeCartBtn">✕</button>
+      </div>
+
+      <div class="drawer-body" id="cartDrawerBody">
+        <!-- Populated dynamically by app.js -->
+      </div>
+
+      <div class="drawer-footer" id="cartDrawerFooter">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL (Customer Login / Register) -->
+  <div class="modal-backdrop hidden" id="authModalBackdrop">
+    <div class="modal-card">
+      <button class="modal-close" id="closeAuthModalBtn">✕</button>
+      <h2 style="font-weight:800; margin-bottom:0.25rem;" id="authModalTitle">Welcome Back 👋</h2>
+      <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:1rem;">Sign in to save addresses, place orders, and track delivery live.</p>
+
+      <div style="display:flex; gap:0.5rem; margin-bottom:1rem;">
+        <button class="chip active" id="tabLoginBtn" style="flex:1;">Login</button>
+        <button class="chip" id="tabRegisterBtn" style="flex:1;">Create Account</button>
+      </div>
+
+      <form id="authForm">
+        <div class="form-group hidden" id="registerNameGroup">
+          <label>Full Name</label>
+          <input type="text" id="authName" placeholder="e.g. Aarav Sharma" />
+        </div>
+        <div class="form-group hidden" id="registerPhoneGroup">
+          <label>Phone Number</label>
+          <input type="text" id="authPhone" placeholder="+91 98765 43210" />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="authEmail" required placeholder="aarav@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="authPassword" required placeholder="••••••••" />
+        </div>
+        <p id="authErrorMsg" style="color:var(--danger);font-size:0.84rem;margin-bottom:0.75rem;" class="hidden"></p>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="authSubmitBtn">Login to FoodExpress</button>
+      </form>
+
+      <div style="margin-top:1rem; padding-top:0.85rem; border-top:1px dashed var(--border);">
+        <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.5rem;">Quick Demo Customer Login:</p>
+        <button type="button" class="btn btn-soft btn-sm" style="width:100%;" id="demoCustomerLoginBtn">
+          ⚡ One-Click Demo Login (Aarav Sharma)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICE COMPARISON MODAL -->
+  <div class="modal-backdrop hidden" id="compareModalBackdrop">
+    <div class="modal-card">
+      <button class="modal-close" id="closeCompareModalBtn">✕</button>
+      <div id="compareModalContent"></div>
+    </div>
+  </div>
+
+  <!-- BEAUTIFUL ORDER PLACED CELEBRATION MODAL -->
+  <div class="modal-backdrop hidden" id="orderSuccessModalBackdrop">
+    <div class="modal-card">
+      <button class="modal-close" id="closeSuccessModalBtn">✕</button>
+      <div id="orderSuccessContent"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast hidden" id="toastEl"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/tracking.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

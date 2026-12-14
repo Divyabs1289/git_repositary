@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#27272a"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#facc15" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="260" rx="18" fill="url(#bg)"/>
+  <circle cx="200" cy="122" r="110" fill="url(#glow)"/>
+  <circle cx="340" cy="40" r="36" fill="#ffffff" fill-opacity="0.06"/>
+  <circle cx="52" cy="220" r="48" fill="#ffffff" fill-opacity="0.05"/>
+  
+    <path d="M134 114 C134 72 266 72 266 114 Z" fill="#f59e0b"/>
+    <path d="M126 120 Q160 132 200 120 Q240 132 274 120" stroke="#22c55e" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <rect x="132" y="127" width="136" height="18" rx="8" fill="#7c2d12"/>
+    <rect x="132" y="148" width="136" height="22" rx="10" fill="#d97706"/>
+  
+  <rect x="16" y="214" width="165" height="30" rx="15" fill="#000000" fill-opacity="0.38"/>
+  <text x="28" y="234" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Smash Burger</text>
+</svg>

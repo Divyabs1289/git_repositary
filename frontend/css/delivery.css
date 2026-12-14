@@ -1,0 +1,111 @@
+body {
+  background: #0b1120;
+  color: #f8fafc;
+}
+
+.del-navbar {
+  background: rgba(15, 23, 42, 0.95);
+  border-bottom: 1px solid #1e293b;
+}
+
+.del-card {
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+
+.del-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-tile {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  padding: 1rem 1.15rem;
+}
+
+.stat-tile .label {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+}
+
+.stat-tile .value {
+  font-size: 1.55rem;
+  font-weight: 800;
+  margin-top: 0.25rem;
+  color: #fff;
+}
+
+.del-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.nearest-banner {
+  background: linear-gradient(135deg, #065f46, #047857);
+  border: 1px solid #34d399;
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.queue-item {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  padding: 1rem;
+  margin-bottom: 0.85rem;
+  transition: border-color 0.2s;
+}
+
+.queue-item.is-nearest {
+  border: 1.5px solid #34d399;
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.12), #1e293b);
+}
+
+.nearest-pill {
+  background: #10b981;
+  color: #022c22;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.del-login-wrap {
+  max-width: 460px;
+  margin: 3rem auto;
+}
+
+.del-login-wrap input {
+  background: #1e293b;
+  color: #fff;
+  border-color: #334155;
+}
+
+.del-login-wrap label {
+  color: #cbd5e1;
+}
+
+@media (max-width: 920px) {
+  .del-layout {
+    grid-template-columns: 1fr;
+  }
+}

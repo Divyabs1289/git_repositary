@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#facc15" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="260" rx="18" fill="url(#bg)"/>
+  <circle cx="200" cy="122" r="110" fill="url(#glow)"/>
+  <circle cx="340" cy="40" r="36" fill="#ffffff" fill-opacity="0.06"/>
+  <circle cx="52" cy="220" r="48" fill="#ffffff" fill-opacity="0.05"/>
+  
+    <path d="M130 115 C130 70 270 70 270 115 Z" fill="#f59e0b"/>
+    <circle cx="175" cy="90" r="3" fill="#fef3c7"/><circle cx="205" cy="84" r="3" fill="#fef3c7"/><circle cx="230" cy="95" r="3" fill="#fef3c7"/>
+    <path d="M122 120 Q150 132 180 120 Q210 132 240 120 Q265 130 278 120" stroke="#22c55e" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <rect x="128" y="128" width="144" height="20" rx="10" fill="#78350f"/>
+    <polygon points="150,128 200,148 250,128" fill="#facc15"/>
+    <rect x="132" y="152" width="136" height="24" rx="12" fill="#d97706"/>
+  
+  <rect x="16" y="214" width="165" height="30" rx="15" fill="#000000" fill-opacity="0.38"/>
+  <text x="28" y="234" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">The Urban Burger Co.</text>
+</svg>
